@@ -1,0 +1,563 @@
+/* components/Header.css */
+
+/* CSS Variables for Theming */
+:root {
+  --primary-dark: #1e4b6e;
+  --primary: #2c7da0;
+  --primary-light: #61a5c2;
+  --primary-lighter: #a9d6e5;
+  --accent: #4a9eff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2edf2;
+  --gray-300: #cbdde6;
+  --gray-400: #9bb7c9;
+  --gray-500: #7f9aaa;
+  --gray-600: #6c868e;
+  --gray-700: #5a6e7c;
+  --gray-800: #2c3e50;
+  --gray-900: #1a2c3e;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.2s ease;
+}
+
+/* Portal Header Container */
+.portal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding: 1rem 0 1rem 0;
+  border-bottom: 2px solid var(--gray-200);
+  position: relative;
+  animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logo Area */
+.logo-area {
+  flex: 1;
+  min-width: 200px;
+}
+
+.logo-area h1 {
+  font-size: clamp(1.4rem, 5vw, 1.8rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  animation: gradientShift 3s ease infinite;
+  background-size: 200% auto;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+.logo-area h1 i {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 1.6rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.logo-area p {
+  font-size: clamp(0.75rem, 3vw, 0.85rem);
+  color: var(--gray-600);
+  margin-top: 0.25rem;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.logo-area p::before {
+  content: "🏥";
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Tab Buttons Container */
+.tab-buttons {
+  display: flex;
+  gap: 0.75rem;
+  background: var(--gray-100);
+  padding: 0.5rem;
+  border-radius: 60px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Tab Button Styles */
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 3vw, 0.95rem);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--gray-700);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.tab-btn i {
+  font-size: 1rem;
+  transition: var(--transition-fast);
+}
+
+/* Hover Effect */
+.tab-btn:hover:not(.active) {
+  background: rgba(44, 125, 160, 0.1);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.tab-btn:hover:not(.active) i {
+  transform: scale(1.1);
+}
+
+/* Active Tab State */
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: white;
+  box-shadow: var(--shadow-md);
+  animation: activePulse 0.4s ease;
+}
+
+@keyframes activePulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.tab-btn.active i {
+  animation: iconBounce 0.4s ease;
+}
+
+@keyframes iconBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* Ripple Effect */
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+  pointer-events: none;
+}
+
+.tab-btn:active::after {
+  width: 200px;
+  height: 200px;
+}
+
+/* Active Tab Ripple Effect */
+.tab-btn.active:active::after {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .portal-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+  }
+  
+  .logo-area {
+    text-align: center;
+  }
+  
+  .logo-area p {
+    justify-content: center;
+  }
+  
+  .tab-buttons {
+    justify-content: center;
+    width: 100%;
+    background: var(--gray-100);
+    padding: 0.4rem;
+  }
+  
+  .tab-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tab-btn {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .tab-btn i {
+    font-size: 0.85rem;
+  }
+  
+  .logo-area h1 {
+    font-size: 1.3rem;
+  }
+  
+  .logo-area h1 i {
+    font-size: 1.2rem;
+  }
+  
+  .logo-area p {
+    font-size: 0.7rem;
+  }
+  
+  .tab-buttons {
+    gap: 0.4rem;
+  }
+}
+
+/* Hover Effects for Desktop */
+@media (min-width: 769px) {
+  .tab-btn {
+    position: relative;
+  }
+  
+  .tab-btn::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+  }
+  
+  .tab-btn:hover::before {
+    width: 70%;
+  }
+  
+  .tab-btn.active::before {
+    display: none;
+  }
+}
+
+/* Sticky Header (Optional) */
+.portal-header.sticky {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  padding: 0.75rem 0;
+  margin-bottom: 1rem;
+  border-bottom-color: transparent;
+  box-shadow: var(--shadow-sm);
+  animation: stickySlide 0.3s ease;
+}
+
+@keyframes stickySlide {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .portal-header {
+    border-bottom-color: var(--gray-700);
+  }
+  
+  .logo-area p {
+    color: var(--gray-400);
+  }
+  
+  .tab-buttons {
+    background: var(--gray-800);
+  }
+  
+  .tab-btn {
+    color: var(--gray-300);
+  }
+  
+  .tab-btn:hover:not(.active) {
+    background: rgba(97, 165, 194, 0.15);
+    color: var(--primary-light);
+  }
+  
+  .portal-header.sticky {
+    background: rgba(26, 44, 62, 0.95);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .portal-header,
+  .logo-area h1,
+  .logo-area h1 i,
+  .tab-btn,
+  .tab-btn.active,
+  .tab-btn i {
+    animation: none;
+    transition: none;
+  }
+  
+  .tab-btn::after {
+    display: none;
+  }
+  
+  .logo-area h1 {
+    background: var(--primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+/* Accessibility Focus Styles */
+.tab-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 50px;
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .tab-btn {
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .tab-btn:active {
+    transform: scale(0.97);
+  }
+  
+  .tab-btn.active:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Loading State for Header (if needed) */
+.header-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Notification Badge (Optional Enhancement) */
+.tab-btn {
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--danger);
+  color: white;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 50px;
+  animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Scroll Progress Indicator (Optional) */
+.scroll-progress {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  width: 0%;
+  transition: width 0.1s ease;
+}
+
+/* Print Styles */
+@media print {
+  .portal-header {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 1rem;
+  }
+  
+  .tab-buttons {
+    display: none;
+  }
+  
+  .logo-area h1 {
+    color: black;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+  
+  .logo-area h1 i {
+    color: black;
+  }
+}
+
+/* Hover Glow Effect (Optional) */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(44, 125, 160, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(44, 125, 160, 0.4);
+  }
+}
+
+.tab-btn.active {
+  animation: glow 2s ease-in-out infinite, activePulse 0.4s ease;
+}
+
+/* Smooth Transition for Theme Changes */
+.portal-header,
+.tab-btn,
+.logo-area h1,
+.logo-area p {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Custom Cursor for Interactive Elements */
+@media (min-width: 1024px) {
+  .tab-btn {
+    cursor: pointer;
+  }
+}
+
+/* Loading Skeleton Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.header-skeleton {
+  background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-300) 50%, var(--gray-200) 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 12px;
+  height: 60px;
+}
+
+/* Active Tab Indicator Animation */
+@keyframes slideIndicator {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Mobile Menu Enhancement */
+@media (max-width: 768px) {
+  .tab-btn {
+    position: relative;
+  }
+  
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 3px;
+    animation: slideIndicator 0.3s ease;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .tab-btn.active {
+    background: var(--primary-dark);
+    border: 1px solid white;
+  }
+  
+  .tab-btn:hover:not(.active) {
+    outline: 1px solid var(--primary);
+  }
+  
+  .logo-area h1 {
+    background: none;
+    color: var(--primary-dark);
+  }
+}
